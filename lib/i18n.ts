@@ -16,6 +16,7 @@ export const routes = {
   team: { tr: '/ekip', en: '/en/team' },
   partners: { tr: '/is-ortaklari', en: '/en/partners' },
   contact: { tr: '/iletisim', en: '/en/contact' },
+  privacy: { tr: '/gizlilik', en: '/en/privacy' },
   familyOffice: {
     tr: '/global/aile-ofisi-ve-ozel-musteri-hizmetleri',
     en: '/en/global/family-office-and-private-client-services',

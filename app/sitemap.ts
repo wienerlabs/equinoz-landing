@@ -9,6 +9,7 @@ const priority = (key: RouteKey) => {
   if (key === 'home') return 1
   if (key === 'global') return 0.9
   if (key === 'consulting' || key === 'accounting' || key === 'education') return 0.8
+  if (key === 'privacy') return 0.3
   return 0.7
 }
 

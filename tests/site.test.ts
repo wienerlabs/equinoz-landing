@@ -26,6 +26,12 @@ test('route keys round-trip through segments and pathnames', () => {
   assert.deepEqual(keyFromPathname('/tr'), { key: 'home', lang: 'tr' })
 })
 
+test('the privacy notice keeps the URLs sent to WhatsApp users', () => {
+  assert.equal(href('privacy', 'tr'), '/gizlilik')
+  assert.equal(href('privacy', 'en'), '/en/privacy')
+  assert.deepEqual(keyFromPathname('/tr/gizlilik'), { key: 'privacy', lang: 'tr' })
+})
+
 test('equinox sun path over Dubai', () => {
   assert.ok(Math.abs(sunElevation(12.33) - 64.8) < 0.1)
   assert.ok(Math.abs(sunElevation(6.33)) < 0.1)
