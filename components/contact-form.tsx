@@ -1,10 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { LIMITS, composeMessage, type ContactErrors, type ContactPayload } from '@/lib/contact'
 import { ui } from '@/lib/content/ui'
 import type { ServiceGroup } from '@/lib/content/options'
-import type { Lang } from '@/lib/i18n'
+import { href, type Lang } from '@/lib/i18n'
 import { mailtoLink, whatsappLink } from '@/lib/site'
 import WhatsappMark from '@/components/whatsapp-mark'
 
@@ -306,7 +307,17 @@ export default function ContactForm({
         {error('message')}
       </div>
       <div className="flex flex-col gap-6 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className={`max-w-sm text-sm ${muted}`}>{t.privacy[lang]}</p>
+        <p className={`max-w-sm text-sm ${muted}`}>
+          {t.privacy[lang]}{' '}
+          <Link
+            href={href('privacy', lang)}
+            className={`underline underline-offset-4 transition-colors ${
+              tone === 'dark' ? 'decoration-clay/40 hover:text-sand hover:decoration-sand' : 'decoration-ink/30 hover:text-ink hover:decoration-ink'
+            }`}
+          >
+            {ui.privacy[lang]}
+          </Link>
+        </p>
         <button
           type="submit"
           disabled={status === 'sending'}

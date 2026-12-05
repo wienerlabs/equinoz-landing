@@ -3,14 +3,16 @@ import { notFound } from 'next/navigation'
 import BrandPage from '@/components/pages/brand-page'
 import ContactPage from '@/components/pages/contact-page'
 import PartnersPage from '@/components/pages/partners-page'
+import PrivacyPage from '@/components/pages/privacy-page'
 import TeamPage from '@/components/pages/team-page'
 import { brands } from '@/lib/content/brands'
 import { home } from '@/lib/content/home'
 import { publishedPartners } from '@/lib/content/people'
+import { privacy } from '@/lib/content/privacy'
 import { keyFromSegments, langs, segmentsFor, type Lang, type RouteKey } from '@/lib/i18n'
 import { pageMetadata } from '@/lib/seo'
 
-const SECTIONS: RouteKey[] = ['global', 'consulting', 'accounting', 'education', 'team', 'partners', 'contact']
+const SECTIONS: RouteKey[] = ['global', 'consulting', 'accounting', 'education', 'team', 'partners', 'contact', 'privacy']
 
 const available = (key: RouteKey) => key !== 'partners' || publishedPartners.length > 0
 
@@ -37,6 +39,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[section]'
   if (brand) return pageMetadata({ key, lang: language, title: brand.seo.title, description: brand.seo.description, image: brand.key, absoluteTitle: true })
   if (key === 'team') return pageMetadata({ key, lang: language, ...home.team.seo, image: 'team' })
   if (key === 'partners') return pageMetadata({ key, lang: language, ...home.partners.seo, image: 'home' })
+  if (key === 'privacy') return pageMetadata({ key, lang: language, ...privacy.seo, image: 'home' })
   return pageMetadata({ key, lang: language, ...home.contact.seo, image: 'contact' })
 }
 
@@ -49,5 +52,6 @@ export default async function SectionPage({ params }: PageProps<'/[lang]/[sectio
   if (brand) return <BrandPage brand={brand} lang={language} />
   if (key === 'team') return <TeamPage lang={language} />
   if (key === 'partners') return <PartnersPage lang={language} />
+  if (key === 'privacy') return <PrivacyPage lang={language} />
   return <ContactPage lang={language} />
 }

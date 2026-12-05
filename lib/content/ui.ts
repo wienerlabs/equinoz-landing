@@ -7,6 +7,7 @@ export const ui = {
   team: { tr: 'Ekip', en: 'Team' },
   partners: { tr: 'İş ortaklarımız', en: 'Our partners' },
   contact: { tr: 'İletişim', en: 'Contact' },
+  privacy: { tr: 'Gizlilik bildirimi', en: 'Privacy notice' },
   consult: { tr: 'Özel görüşme talep edin', en: 'Request a private consultation' },
   consultShort: { tr: 'Görüşme talebi', en: 'Consultation' },
   whatsapp: { tr: 'WhatsApp ile yazın', en: 'Message on WhatsApp' },
@@ -55,8 +56,8 @@ export const ui = {
       en: 'Tell us briefly about your situation and goals.',
     },
     privacy: {
-      tr: 'Bu formdaki bilgileri yalnızca talebinize yanıt vermek için kullanırız.',
-      en: 'We use the information in this form only to respond to your request.',
+      tr: 'Bu formdaki bilgileri talebinizi yanıtlamak ve size hizmet vermek için kullanırız.',
+      en: 'We use the information in this form to answer your request and to serve you.',
     },
     submit: { tr: 'Talebi gönder', en: 'Send request' },
     sending: { tr: 'Gönderiliyor', en: 'Sending' },

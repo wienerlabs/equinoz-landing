@@ -93,6 +93,11 @@ export default function Footer({ lang }: { lang: Lang }) {
                   {ui.contact[lang]}
                 </Link>
               </li>
+              <li>
+                <Link href={href('privacy', lang)} className="link-line text-clay/85 hover:text-sand">
+                  {ui.privacy[lang]}
+                </Link>
+              </li>
               <li className="pt-3 text-sm text-clay/50">
                 <a href={href('home', 'tr')} hrefLang="tr" lang="tr" className="link-line hover:text-sand">
                   Türkçe
