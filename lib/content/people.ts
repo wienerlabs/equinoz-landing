@@ -6,6 +6,7 @@ import merih from '@/assets/media/merih-deligoz.jpg'
 import ozge from '@/assets/media/ozge-basturk.jpg'
 import parvina from '@/assets/media/parvina-narzullaeva.jpg'
 import ramazan from '@/assets/media/ramazan-manzak.jpg'
+import shamik from '@/assets/media/shamik.jpg'
 
 export type Member = {
   name: string
@@ -26,6 +27,16 @@ export const team: Member[] = [
     },
     photo: ramazan,
     linkedin: 'https://www.linkedin.com/in/ramazan-manzak-71851b183/',
+    published: true,
+  },
+  {
+    name: 'Shamik',
+    title: 'Co-Founder, Director of Accounting & Tax Advisory',
+    bio: {
+      tr: 'Muhasebe, finansal raporlama ve vergi uyumu süreçlerini yöneterek müşterilerin mali işleyişinin düzenli ve şeffaf biçimde yürütülmesini sağlar.',
+      en: 'Leads accounting, financial reporting and tax compliance, keeping clients’ financial affairs orderly and transparent.',
+    },
+    photo: shamik,
     published: true,
   },
   {
@@ -80,25 +91,6 @@ export const team: Member[] = [
     },
     photo: ozge,
     linkedin: 'https://www.linkedin.com/in/ozge-basturk-5b548355/',
-    published: true,
-  },
-  {
-    name: 'Shamik',
-    title: 'Head of Accounting & Tax Advisory',
-    bio: {
-      tr: 'Muhasebe, finansal raporlama ve vergi uyumu süreçlerini yöneterek müşterilerin mali işleyişinin düzenli ve şeffaf biçimde yürütülmesini sağlar.',
-      en: 'Leads accounting, financial reporting and tax compliance, keeping clients’ financial affairs orderly and transparent.',
-    },
-    published: true,
-  },
-  {
-    name: 'Sabri Sabrioğlu',
-    title: 'Head of Finance & Mortgage Advisory',
-    bio: {
-      tr: 'BAE mortgage piyasasındaki yöneticilik deneyimiyle Equinoz müşterilerinin finansman ihtiyaçlarına odaklanır. Banka ve kredi seçeneklerinin değerlendirilmesini, başvuru koordinasyonunu ve gayrimenkul finansmanı süreçlerini yönetir.',
-      en: 'Focuses on the financing needs of Equinoz clients, drawing on management experience in the UAE mortgage market. Leads the review of bank and loan options, application coordination and real estate financing processes.',
-    },
-    linkedin: 'https://www.linkedin.com/in/sabri-sabrioglu-3985ab3b2/',
     published: true,
   },
   {
