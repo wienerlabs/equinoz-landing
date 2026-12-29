@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
-import { gsap, ScrollTrigger, SplitText, prefersReducedMotion, setLenis, getLenis } from '@/lib/motion'
+import { gsap, ScrollTrigger, SplitText, LINE_DROP, prefersReducedMotion, setLenis, getLenis } from '@/lib/motion'
 
 function reveal() {
   const context = gsap.context(() => {
@@ -22,7 +22,7 @@ function reveal() {
         autoSplit: true,
         onSplit: (self) =>
           gsap.from(self.lines, {
-            yPercent: 110,
+            yPercent: LINE_DROP,
             duration: 1.1,
             ease: 'expo.out',
             stagger: 0.07,

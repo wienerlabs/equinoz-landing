@@ -7,7 +7,7 @@ import { home } from '@/lib/content/home'
 import { ui } from '@/lib/content/ui'
 import { href, type Lang } from '@/lib/i18n'
 import { clips } from '@/lib/media'
-import { gsap, prefersReducedMotion, SplitText, useGSAP, whenIntroDone } from '@/lib/motion'
+import { gsap, LINE_DROP, prefersReducedMotion, SplitText, useGSAP, whenIntroDone } from '@/lib/motion'
 import { site, whatsappLink } from '@/lib/site'
 import WhatsappMark from '@/components/whatsapp-mark'
 
@@ -28,8 +28,8 @@ export default function Hero({ lang }: { lang: Lang }) {
       document.fonts.ready.then(() => {
         if (cancelled) return
         entrance.add(() => {
-          const title = SplitText.create(q('.hero-title'), { type: 'lines', mask: 'lines' })
-          gsap.set(title.lines, { yPercent: 110 })
+          const title = SplitText.create(q('.hero-title'), { type: 'lines', mask: 'lines', linesClass: 'split-line' })
+          gsap.set(title.lines, { yPercent: LINE_DROP })
           gsap.set(q('.hero-title'), { visibility: 'visible' })
           stop = whenIntroDone(() => {
             gsap.to(q('.hero-media'), { scale: 1, duration: 2.6, ease: 'expo.out' })

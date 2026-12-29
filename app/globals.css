@@ -142,6 +142,13 @@ html.lenis body {
   display: block;
 }
 
+/* Headings are set tighter than their glyphs, so the line mask has to reach past the line box
+   or it cuts descenders and the dots of İ, Ö and Ü. */
+.split-line-mask {
+  overflow: visible !important;
+  clip-path: inset(-0.3em -0.2em -0.4em);
+}
+
 html:not(.js) .light-track,
 .no-motion .light-track {
   height: auto;

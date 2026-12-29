@@ -34,4 +34,7 @@ export const whenIntroDone = (callback: () => void) => {
   return () => window.removeEventListener('eqz:intro-done', handler)
 }
 
+/** How far a masked line starts below its place: past the room .split-line-mask leaves for descenders. */
+export const LINE_DROP = 160
+
 export { gsap, ScrollTrigger, SplitText, useGSAP }

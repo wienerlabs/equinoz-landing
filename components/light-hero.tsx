@@ -4,7 +4,7 @@ import Image, { type StaticImageData } from 'next/image'
 import { useRef, type ReactNode } from 'react'
 import AmbientVideo from '@/components/ambient-video'
 import type { Clip } from '@/lib/media'
-import { gsap, prefersReducedMotion, SplitText, useGSAP, whenIntroDone } from '@/lib/motion'
+import { gsap, LINE_DROP, prefersReducedMotion, SplitText, useGSAP, whenIntroDone } from '@/lib/motion'
 
 export default function LightHero({
   clip,
@@ -39,8 +39,8 @@ export default function LightHero({
       document.fonts.ready.then(() => {
         if (cancelled) return
         entrance.add(() => {
-          const split = SplitText.create(q('.hero-title'), { type: 'lines', mask: 'lines' })
-          gsap.set(split.lines, { yPercent: 110 })
+          const split = SplitText.create(q('.hero-title'), { type: 'lines', mask: 'lines', linesClass: 'split-line' })
+          gsap.set(split.lines, { yPercent: LINE_DROP })
           gsap.set(q('.hero-title'), { visibility: 'visible' })
           stop = whenIntroDone(() => {
             gsap.to(q('.hero-media'), { scale: 1, duration: 2.4, ease: 'expo.out' })
