@@ -9,7 +9,7 @@ export const home = {
       en: 'Equinoz LLC brings family office, international structuring, wealth planning, business development, UAE company formation, accounting and education advisory under one roof in Dubai.',
     },
     share: {
-      title: 'EQUINOZ Global | Private Client Advisory - Dubai',
+      title: 'EQUINOZ Global | Private Client Advisory, Dubai',
       description:
         'Dubai-based private-client advisory firm guiding HNW and UHNW families toward secure, meaningful, and strategic establishment in the UAE and beyond.',
     },
@@ -41,6 +41,26 @@ export const home = {
         en: 'For us, that balance is a working principle: finding the right balance between opportunity and stability, growth and protection, today and the legacy it leaves.',
       },
     ],
+  },
+  since: {
+    hero: {
+      before: { tr: '', en: 'Since' },
+      after: { tr: '’ten beri', en: '' },
+      note: { tr: 'Dubai’de hizmet veriyoruz', en: 'Serving clients from Dubai' },
+    },
+    eyebrow: { tr: 'Geçmişimiz', en: 'Our history' },
+    title: { tr: '2013 yılından beri buradayız.', en: 'Here since 2013.' },
+    words: { tr: ['yılından beri', 'buradayız.'], en: ['Here', 'since'] },
+    body: {
+      tr: 'Güneş o yıldan bu yana ekvatoru {count} kez geçti. Mevsimler değişti; biz hep buradaydık. Dubai’de, müşterilerimizin yanında hizmet vermeye devam ediyoruz.',
+      en: 'The sun has crossed the equator {count} times since then. The seasons changed; we were here throughout, and we are still serving our clients from Dubai.',
+    },
+    chart: {
+      tr: 'Eğri, güneşin yıllar içindeki yolu. Ufku kestiği her nokta bir ekinoks.',
+      en: 'The curve is the sun’s path through the years. Each point where it meets the horizon is an equinox.',
+    },
+    today: { tr: 'Bugün', en: 'Today' },
+    footer: { tr: '2013’ten beri Dubai’de', en: 'In Dubai since 2013' },
   },
   roof: {
     eyebrow: { tr: 'Biz kimiz', en: 'Who we are' },

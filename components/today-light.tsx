@@ -9,7 +9,7 @@ import { formatClock, solarDay } from '@/lib/sun'
 export default function TodayLight({ brand, lang }: { brand: Brand; lang: Lang }) {
   const minute = useMinute()
   const event = brand.light.event
-  const time = minute > 0 ? formatClock(solarDay(minute * 60_000)[event]) : '--:--'
+  const time = minute > 0 ? formatClock(solarDay(minute * 60_000)[event]) : '··:··'
   const rows = [
     { label: home.today.todayIn[lang], value: time, color: undefined },
     { label: home.today.onEquinox[lang], value: brand.light.time, color: brand.light.accent },

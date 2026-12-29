@@ -9,12 +9,14 @@ import Hero from '@/components/home/hero'
 import Leadership from '@/components/home/leadership'
 import NightCta from '@/components/home/night-cta'
 import Roof from '@/components/home/roof'
+import Since from '@/components/home/since'
 import JsonLd from '@/components/json-ld'
 import Marquee from '@/components/marquee'
 import { homeFaq } from '@/lib/content/faq'
 import { home } from '@/lib/content/home'
 import type { Lang } from '@/lib/i18n'
 import { organizationLd, pageMetadata, websiteLd } from '@/lib/seo'
+import { dubaiDayNumber } from '@/lib/sun'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const lang = (await params).lang as Lang
@@ -36,6 +38,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
       <JsonLd data={[organizationLd(lang), websiteLd(lang)]} />
       <Hero lang={lang} />
       <Equinox lang={lang} />
+      <Since lang={lang} builtDay={dubaiDayNumber(new Date().getTime())} />
       <Roof lang={lang} />
       <Marquee items={home.roof.focus.map((item) => item[lang])} />
       <FourLights lang={lang} />

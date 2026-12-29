@@ -23,7 +23,7 @@ export default function Channels({ lang }: { lang: Lang }) {
   const copy = home.contact.channels
   const source = new URL(href('contact', lang), site.url).toString()
   const message = `${ui.form.whatsappIntro[lang]}\n${ui.form.sourceLabel[lang]}: ${source}`
-  const time = (zone: string) => (minute > 0 ? clockIn(zone, minute * 60_000) : '--:--')
+  const time = (zone: string) => (minute > 0 ? clockIn(zone, minute * 60_000) : '··:··')
 
   return (
     <section data-theme="light" aria-label={copy.eyebrow[lang]} className="bg-sand text-ink">

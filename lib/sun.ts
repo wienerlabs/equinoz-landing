@@ -106,6 +106,13 @@ export function equinox(year: number, season: 'march' | 'september'): number {
   return (jde - 2440587.5) * DAY_MS - DELTA_T_SECONDS * 1000
 }
 
+export function equinoxesSince(year: number, instant: number): number[] {
+  const years = Math.max(0, new Date(instant).getUTCFullYear() - year + 1)
+  return Array.from({ length: years }, (_, index) => year + index)
+    .flatMap((item) => [equinox(item, 'march'), equinox(item, 'september')])
+    .filter((item) => item <= instant)
+}
+
 export function nextEquinox(instant: number): number {
   const year = new Date(instant).getUTCFullYear()
   const candidates = [year, year + 1].flatMap((item) => [equinox(item, 'march'), equinox(item, 'september')])

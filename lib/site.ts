@@ -2,6 +2,7 @@ export const site = {
   url: 'https://www.equinoz.com',
   name: 'Equinoz',
   legalName: 'Equinoz LLC',
+  since: 2013,
   slogan: 'Global Vision. Preserving Legacy.',
   email: 'info@equinoz.com',
   whatsapp: { display: '+971 505 690 272', digits: '971505690272' },

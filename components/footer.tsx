@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Mark, Wordmark } from '@/components/brand'
 import { brands } from '@/lib/content/brands'
+import { home } from '@/lib/content/home'
 import { services } from '@/lib/content/services'
 import { publishedPartners } from '@/lib/content/people'
 import { ui } from '@/lib/content/ui'
@@ -135,7 +136,10 @@ export default function Footer({ lang }: { lang: Lang }) {
         </div>
 
         <div className="flex flex-col gap-6 border-t border-sand/10 pt-8 text-sm text-clay/50 sm:flex-row sm:items-center sm:justify-between">
-          <Wordmark className="h-3 w-auto text-clay/60" title="Equinoz" />
+          <div className="flex items-center gap-5">
+            <Wordmark className="h-3 w-auto text-clay/60" title="Equinoz" />
+            <p className="tabular text-clay/80">{home.since.footer[lang]}</p>
+          </div>
           <p>
             © {year} {site.legalName}. {ui.footer.rights[lang]}
           </p>

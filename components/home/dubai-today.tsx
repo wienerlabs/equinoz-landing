@@ -162,7 +162,7 @@ export default function DubaiToday({ lang }: { lang: Lang }) {
   const equinoxAt = nextEquinox(dayNumber * DAY_MS - 4 * 3_600_000)
   const daysLeft = dubaiDayNumber(equinoxAt) - dayNumber
   const lit = Math.max(0, Math.min(1, elevation / 60))
-  const show = (value: string) => (live ? value : '--:--')
+  const show = (value: string) => (live ? value : '··:··')
 
   return (
     <section aria-labelledby="today-title" className="relative overflow-clip bg-night text-sand">
@@ -256,7 +256,7 @@ export default function DubaiToday({ lang }: { lang: Lang }) {
 
         <div className="mt-10 flex flex-col gap-3 text-sm text-clay/70 sm:flex-row sm:flex-wrap sm:justify-between" data-reveal>
           <p>
-            {copy.dayLength[lang]}: <span className="tabular text-sand">{live ? span(day.sunset - day.sunrise, lang) : '--'}</span>
+            {copy.dayLength[lang]}: <span className="tabular text-sand">{live ? span(day.sunset - day.sunrise, lang) : '··'}</span>
           </p>
           <p>
             {daysLeft === 0 && live ? (
@@ -264,7 +264,7 @@ export default function DubaiToday({ lang }: { lang: Lang }) {
             ) : (
               <>
                 {copy.equinox[lang]}:{' '}
-                <span className="text-sand">{live ? longDate(equinoxAt, lang) : '--'}</span>
+                <span className="text-sand">{live ? longDate(equinoxAt, lang) : '··'}</span>
                 {live ? (
                   <>
                     {', '}

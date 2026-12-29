@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { composeMessage, validateContact } from '../lib/contact.ts'
 import { href, keyFromPathname, keyFromSegments, langs, routeKeys, routes, segmentsFor } from '../lib/i18n.ts'
-import { dubaiDayNumber, dubaiHour, elevationAt, equinox, formatClock, nextEquinox, solarDay, sunElevation, sunOnArc } from '../lib/sun.ts'
+import { dubaiDayNumber, dubaiHour, elevationAt, equinox, equinoxesSince, formatClock, nextEquinox, solarDay, sunElevation, sunOnArc } from '../lib/sun.ts'
 
 test('every route exists in both languages, with unique paths', () => {
   const all = routeKeys.flatMap((key) => langs.map((lang) => routes[key][lang]))
@@ -114,6 +114,14 @@ test('equinox instants match published times within minutes', () => {
   assert.ok(minutesApart(equinox(2026, 'september'), Date.UTC(2026, 8, 23, 0, 5)) < 3)
   assert.equal(nextEquinox(Date.UTC(2026, 9, 19)), equinox(2027, 'march'))
   assert.equal(nextEquinox(Date.UTC(2026, 2, 1)), equinox(2026, 'march'))
+})
+
+test('equinoxes since a year are counted up to the given instant', () => {
+  assert.equal(equinoxesSince(2013, Date.UTC(2013, 0, 1)).length, 0)
+  assert.equal(equinoxesSince(2013, Date.UTC(2013, 5, 1)).length, 1)
+  assert.equal(equinoxesSince(2013, Date.UTC(2026, 2, 1)).length, 26)
+  assert.equal(equinoxesSince(2013, Date.UTC(2026, 11, 29)).length, 28)
+  assert.equal(equinoxesSince(2030, Date.UTC(2026, 11, 29)).length, 0)
 })
 
 test('Dubai sunrise and sunset follow the seasons', () => {
